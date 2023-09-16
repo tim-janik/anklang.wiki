@@ -1,9 +1,10 @@
 At a high level, Anklang consists of an audio synthesis engine written in C++ with the ability to load synthesis plugins and a user interface (UI) implemented with HTML/CSS/JavaScript (web technologies).
 
 ## Synthesis Core
-The synthesis engine (lib/AnklangSynthEngine) is written in C++17 and implements the audio drivers, a CLAP plugin interface, synthesis threads, a thread-safe non-blocking memory allocator, serialization interfaces, etc. The engine executable can run in headless mode, supports auto-play and OPUS/FLAC/WAV export, so it can run without UI for audio rendering or unit tests.
+The synthesis engine source code can be found in ase/. It is written in C++17 and implements the audio drivers, a CLAP plugin interface, synthesis threads, a thread-safe non-blocking memory allocator, serialization interfaces, etc. The engine executable can run in headless mode, supports auto-play and OPUS/FLAC/WAV export, so it can run without UI for audio rendering or unit tests.
 
 ## User Interface
+The UI source code resides in ui/ with web components living under ui/b/.
 The Anklang synthesis API (ase/api.hh) is exported via JSON RPC through a WebSocket interface. The HTML/CSS/JS files that make up the UI are served through the WebSocket. This allows operation of the UI in a local browser, any modern WebKit, Firefox or Chrome should work fine for the rendering needs. The UI currently consists of a number of files the browser loads at startup, and after that all communication with the engine goes through JSON RPC calls that the JavaScript code initiates.
 In order for Anklang to "feel" like a normal DAW for its users, we install the "anklang" executable, that is actually an Electronjs binary that starts the synthesis engine and runs the UI. That is just one way to run the UI however, you can also just start lib/AnklangSynthEngine directly and browse the UI at http://127.0.0.1:1777/.
 
