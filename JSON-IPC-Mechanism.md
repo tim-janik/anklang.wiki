@@ -4,7 +4,7 @@ Anklang employs a WebSocket-based Inter-Process Communication (IPC) mechanism to
 based front-end and the multi-threaded real-time back-end implemented in C++20 within the `AnklangSynthEngine` process.
 This section provides an overview of Anklang's IPC mechanism:
 
-**front-end / back-end Communication:** The primary communication channel between
+**Front-end / back-end Communication:** The primary communication channel between
 the web browser based front-end and the multi-threaded back-end is established through
 a WebSocket connection. The front-end sends method calls marshalled as JSON messages
 to the back-end, which are handled by the main thread in the `AnklangSynthEngine`
