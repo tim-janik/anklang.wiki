@@ -1,11 +1,11 @@
 ## IPC Mechanism for Front-end / Back-end Communication
 
 Anklang employs a WebSocket-based Inter-Process Communication (IPC) mechanism to facilitate interaction between its web browser
-based front-end and the multi-threaded real-time backend implemented in C++20 within the `AnklangSynthEngine` process.
+based front-end and the multi-threaded real-time back-end implemented in C++20 within the `AnklangSynthEngine` process.
 This section provides an overview of Anklang's IPC mechanism:
 
-**Front-end / Back-end Communication:** The primary communication channel between
-the web browser based front-end and the multi-threaded backend is established through
+**front-end / back-end Communication:** The primary communication channel between
+the web browser based front-end and the multi-threaded back-end is established through
 a WebSocket connection. The front-end sends method calls marshalled as JSON messages
 to the back-end, which are handled by the main thread in the `AnklangSynthEngine`
 process by calling into C++ methods of the exposed interface classes. The back-end
@@ -43,7 +43,7 @@ a JavaScript Promise. The invocation results can be obtained via `await Promise`
 or more idiomatically `result = await remote_object.remote_method()`.
 
 **Callback Registration:** The browser front-end can register callback functions
-with the front end JavaScript proxy classes, which allows the backend to emit
+with the front-end JavaScript proxy classes, which allows the back-end to emit
 notifications from C++ into JavaScript. These are implemented by sending callback
 related JSON messages to the front-end. This enables the execution of specific
 JavaScript code in response to events or changes in the audio synthesis process.
