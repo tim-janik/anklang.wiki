@@ -5,7 +5,7 @@ The synthesis engine source code can be found in ase/. It is written in C++17 an
 
 ## User Interface
 The UI source code resides in ui/ with web components living under ui/b/.
-The Anklang synthesis API (ase/api.hh) is exported via JSON RPC through a WebSocket interface. The HTML/CSS/JS files that make up the UI are served through the WebSocket. This allows operation of the UI in a local browser, any modern WebKit, Firefox or Chrome should work fine for the rendering needs. The UI currently consists of a number of files the browser loads at startup, and after that all communication with the engine goes through JSON RPC calls that the JavaScript code initiates.
+The Anklang synthesis API (ase/api.hh) is exported via a [[JSON-IPC-Mechanism]] through a WebSocket interface. The HTML/CSS/JS files that make up the UI are served through the WebSocket. This allows operation of the UI in a local browser, any modern WebKit, Firefox or Chrome should work fine for the rendering needs. The UI currently consists of a number of files the browser loads at startup, and after that all communication with the engine goes through JSON RPC calls that the JavaScript code initiates.
 In order for Anklang to "feel" like a normal DAW for its users, we install the "anklang" executable, that is actually an Electronjs binary that starts the synthesis engine and runs the UI. That is just one way to run the UI however, you can also just start lib/AnklangSynthEngine directly and browse the UI at http://127.0.0.1:1777/.
 
 ## Considerations
