@@ -56,4 +56,4 @@ The summaries are listed here in chronological order.
 - **Open Issues**:
   - Implement SFZ file loading, needs the new FileCrawler.
   - Fix the bug with menus hanging when closed.
-  - Resolve issues device insertion order.
+  - Resolve issues with device insertion order.
