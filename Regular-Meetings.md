@@ -20,6 +20,32 @@ Then, recent advancements in LLMs have allowed us to transcribe audio recordings
 The recordings are discarded after the summarization has been finalized.
 The summaries are listed here in chronological order.
 
+
+### 2024-04-26
+
+- **Attendees**: Stefan and Tim
+
+- **Change Notification**:
+  As previously discussed, the new `Member<>` template property implementation in C++ allows type-safe notification, a significant improvement over the old use of strings for signaling.
+  Vue's reactivity system is conflicting with the [JS Signal](https://github.com/tc39/proposal-signals) system due to Vue's use of Proxy objects, which leads to problems with unbound methods when trying to call Get and Set methods on the original objects.
+  As a workaround, the JavaScript API objects are now frozen, to prevent Vue from altering them. This needs additional glue code to maintain functionality within Vue components.
+  Initially, introduction of `JS Signal` affected Pianoroll performance, this was resolved by removing outdated wrapper objects and properly implementing musical note exchange as C++ properties, it is now as fast as before.
+
+- **Progress on FileCrawler:**
+  Progress has been made on the Filecrawler project, which now works with Properties.
+  There are two branches that need to be merged and rebased. Once done, we will have a usable Filecrawler for SFZ.
+
+- **Git Hooks for Code Quality:**
+  A Git pre-push hook is discussed that prevents pushing commits containing "FIXME" or "WIP" messages from being pushed to the repository.
+  This will help with half finished branches that contain several open areas besides lots of other fixes to e.g. CSS, Linting, package dependencies.
+
+- **BlepSynth Updates:**
+  Stefan suggests that implementing different oscillator modulation modes in the BlepSynth module may require oversampling of the oscillator signals to maintain bandlimited characteristics.
+  We need investigating of the level of oversampling needed and could look at other DAWs or VSTs for this.
+
+- **SpectMorph Updates:**
+  Stefan has been researching and fixing bugs related to the [SpectMorph](https://www.spectmorph.org/) vocal synthesis, focusing on transitions between consonants and vowels within a note.
+
 ### 2024-04-18
 
 - **Attendees**: Stefan and Tim
@@ -32,8 +58,8 @@ The summaries are listed here in chronological order.
 * **Anklang Codebase and Lit Elements:**
   - The porting to use Lit elements continued, most of the Vue components have been ported except for the dialog and tree components, which are more complex due to their interaction with the remote C++ backend.
 
-* **SpecMorph and Phoneme Labeling:**
-  - Stefan is working on [SpecMorph](https://www.spectmorph.org/), dealing with the phonetic structure of the German language, which involves more nuanced sounds than the standard alphabet suggests.
+* **SpectMorph and Phoneme Labeling:**
+  - Stefan is working on [SpectMorph](https://www.spectmorph.org/), dealing with the phonetic structure of the German language, which involves more nuanced sounds than the standard alphabet suggests.
   - Sven provided a list of 44 distinct phonemes in German, which Stefan plans to use for generating synthetic words to cover all possible sound transitions.
   - They discussed manual labeling of these phonemes in audio recordings as a feasible approach, with Sven capable of labeling at a rate of approximately one label per second.
   - The idea of using AI to automatically label phonemes has been considered, but manual labeling is currently seen as more reliable and less time-consuming than delving into AI based labeling.
