@@ -21,6 +21,33 @@ The recordings are discarded after the summarization has been finalized.
 The summaries are listed here in chronological order.
 
 
+### 2024-05-10
+
+- **Attendees**: Stefan and Tim
+
+- **NPM Updates:** All `package.json` dependencies are being updated. This involved moving to a new ESLint config and rewriting the PostCSS integration. ElectronJS updates went seamless.
+
+- **Vue to Lit Porting:**
+  The FileCrawler work is done, it can be used now to load SFZ and Hydrogen samples into LiquidSFZ.
+
+- **Bash & Emacs Integration:**
+  Integration of LSP and FIM (LLM infilling) via elisp and external Python scripts was discussed.
+  Also, discussion evolved around a number of [FZF (Fuzzy Finder)](https://github.com/junegunn/fzf) based helper scripts for history searching or `fzf-diff` for navigating and cherry picking of Git diffs.
+
+- **SpectMorph Development:**
+  Stefan talked about the progress in SpectMorph's ability to synthesize words from vocals and sung text, particularly the new capability to handle transitions between vowels.
+  A SpectMorph 1.0 release is planned after addressing remaining bugs and implementing new features like phase randomization for better sound quality at the start of playback.
+  For pre-1.0 beta versions, versioning approaches were discussed, considering the example of GIMP's use of 0.99 versions before a major release.
+  He explained that they currently use MusikXML with phonetic notation for input but aim to automate the conversion from written lyrics to phonetic representation.
+
+- **Clip Functionality and Property Editor:** There is a need for a generic property editor in Anklang, which would be useful for various tasks like editing velocity, panning or even text associated with notes in a Pianoroll. They also discussed the importance of improving the functionality of clips within Anklang's Clip Launcher to make it more interactive and scriptable.
+  The conversation touched on the trade-offs between using Arranger vs. Clip-based compositions, especially for creating longer, engaging musical pieces in Anklang.
+
+- **Meeting Transcripts and Regular Updates:**
+  A Wiki page to document the topics discussed during meetings was discussed, with a focus on recent updates and future plans rather than detailed process discussions.
+  The idea of a development blog or regular screencasts to communicate progress to users was considered, taking inspiration from projects like Serenity OS and Ladybird, which provide monthly updates.
+  Tim expressed interest in streamlining the process without committing extensive time to video production or manual transcription.
+
 ### 2024-05-03
 
 - **Attendees**: Stefan and Tim
