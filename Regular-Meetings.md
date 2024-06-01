@@ -20,6 +20,46 @@ Then, recent advancements in LLMs have allowed us to transcribe audio recordings
 The recordings are discarded after the summarization has been finalized.
 The summaries are listed here in chronological order.
 
+### 2024-05-31
+
+- **Attendees**: Stefan and Tim
+
+- **Meeting Summaries**:
+  * Summaries of the weekly meetings are now added to the Anklang Wiki page: [Regular Meetings](https://github.com/tim-janik/anklang/wiki/Regular-Meetings)
+  * The summaries are generated using speech-to-text tools and LLMs, which are somewhat error-prone but are helpful to provide a general overview of the discussions for manual editing.
+  * Tim is experimenting with different LLMs for transcription and summarization, considering their trade-offs in quality and speed. He has also developed scripts to automate parts of this process.
+
+- **Testbit Tools**:
+  * The `yyhelp` helper script (for simplified Git usage) has been moved into [tim-janik/tools/bin/yyhelp](https://github.com/tim-janik/tools/blob/master/bin/yyhelp).
+  * Other tools are also planned to be moved into the [tim-janik/tools](https://github.com/tim-janik/tools/), so their development can be tracked in Git.
+
+- **CSS Source Maps**:
+  Tim fixed issues with CSS source maps by ensuring they are generated correctly during PostCSS processing. This allows for proper debugging of CSS in the browser's DevTools.
+
+- **Continued LitElement Porting**:
+  * Multiple tree selector Vue components were rewritten into single Lit element, resulting in cleaner code and improved UI.
+  * Several issues like focus handling and browser inconsistencies (e.g., Chrome's treatment of `.offsetWidth` and `.offsetHeight` for elements in hidden `<DETAILS/>` HTML containers) had to be fixed on the way, i.e. using the [checkvisibility()](https://developer.mozilla.org/en-US/docs/Web/API/Element/checkVisibility) method.
+  * The remaining Vue dialog components are the preference dialog and a few dynamic dialogs for error display or confirmation dialogs that shouldn't be too hard to replace soon.
+  * Then, the `Shell` will be the last component currently implemented in Vue. Porting it to Lit will be a significant task due to the amount of logic embedded within it. This might be pushed to after the release.
+
+- **Device Panel and Insertion Order Bug**:
+  * The current plan is to address the device panel next, as it is related to bug [#59](https://github.com/tim-janik/anklang/issues/59), affecting the insertion order of devices in a track.
+  * The rewrite as a LitElement of this component should resolve the bug.
+
+- **Release Planning**:
+  * A minor PR has just been merged [#58](https://github.com/tim-janik/anklang/pull/58), the remaining ones will need to wait until after the release.
+  * After fixing of the remaining outstanding bugs, it is intended to release a new version of Anklang in maybe one week, with further bug fixes and improvements to follow.
+  * The release will be followed by a new merge window for integrating new contributions.
+
+- **SpectMorph Versioning**:
+  * Stefan has been working on versioning for the upcoming beta release of SpectMorph.
+  * He has decided on a versioning scheme that is compatible with Debian package management and macOS PKG, using '~beta' for the Debian package and '-beta' for other distribution methods.
+  * He also discussed the LV2 plugin versioning, which requires a unique version string to ensure compatibility with host applications.
+  * Stefan has updated the build process to generate these version strings correctly.
+
+- **SpectMorph CI Improvements**: Stefan has improved the CI pipeline for SpectMorph to include static compilation of LV2 plugins, ensuring that the built plugins are loadable and compatible with LV2-Lint checks.
+
+- **SpectMorph Refactoring**: Stefan has continued refactoring efforts, removing outdated dependencies like `libbse.so` and old Qt code, as well as performing general cleanup of Automake files in preparation for the release.
 
 ### 2024-05-24
 
