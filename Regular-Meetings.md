@@ -20,6 +20,22 @@ Then, recent advancements in LLMs have allowed us to transcribe audio recordings
 The recordings are discarded after the summarization has been finalized.
 The summaries are listed here in chronological order.
 
+### 2024-04-12
+
+- **Attendees**: Stefan and Tim
+
+- **Properties, Notifications, Signals:**
+  The Anklang C++ properties emit notifications upon changes. Currently, the JavaScript UI explicitly subscribes to notifications (via the `AseObejct.on()` method) with lots of boilerplate to handle async property value fetching.
+  It would be nice to instead make use of [JS Signal](https://github.com/tc39/proposal-signals), a proposed mechanism for state change notification in JavaScript (stage 1). A polyfill is already available.
+
+- **Audio Engine and Automation Lanes:**
+  Instrument and effect parameters (Volume, Panning, BPM) are somewhat different from the Object properties exposed in the IPC API. Audio parameters change over time, not just instantaneously, aside from interactive user input. The parameters require frame-accurate processing, changes have to be applied in real time, so those are best handled via automation lanes.
+
+- **FileCrawler:** Once the C++ and JS properties are properly implemented and connected, the FileCrawler API needs to be rewritten to make use of the properties and get rid of custom notifications.
+
+- **Release Schedule:**
+  The release is postponed until the current infrastructure work and outstanding bug reports are resolved.
+
 ### 2024-04-05
 
 - **Attendees**: Stefan and Tim
