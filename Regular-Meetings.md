@@ -21,6 +21,27 @@ The recordings are discarded after the summarization has been finalized.
 The summaries are listed here in chronological order.
 
 
+### 2024-05-03
+
+- **Attendees**: Stefan and Tim
+
+- **SpectMorph Development:** Stefan improved error messages in SpectMorph, to provide more detailed information about what is involved in an error.
+  He also fixed issues with the Continuous Integration (CI) system due to changes in Xcode Clang in macOS 14, which required updates to Automake configurations for correct compiler and linker flags usage. Additionally, he has been working on recording sessions with Sven for vocal transitions, which will require further coding to integrate these recordings into singing synthesis.
+
+- **JavaScript Props and C++ Member Props:** All property related changes have been fully merged and pushed to trunk.
+  This simplifies the API significantly, by using member templates properties instead of numerous manually implemented accessor functions.
+  The JavaScript property bindings will synchronously produce a fallback value upon first access, albeit with the correct type (bool, int, float, string, array) depending on the C++ property type. After that, the correct value is fetched via IPC, and future updates are automated by subscribing to C++ notifications and relaying the changes in JavaScript via the [JS Signal](https://github.com/tc39/proposal-signals) mechanism.
+
+- **Property API simplification:** There is now work possible to majorly simplify the Property binding implementation. The Property binding can just pull all Metadata as an array of key-value pairs.
+  Since Metadata changes occur infrequently, this eliminates the need for all the asynchronous Metadata accessor functions.
+
+- **File Selector Update:** The new LitComponent FileSelector has been simplified and is almost done, it will be pushed soon.
+  This update includes a directory display at the top and a file list at the bottom, with improved speed and usability compared to the Vue version.
+
+- **Cleanups:**
+  The clang++ based LSP (Language Server Protocol) server made useful suggestions to reduce unnecessary includes in C++ sources.
+  The embedded CSS code was adjusted to improve VSCode's highlighting for CSS snippets.
+
 ### 2024-04-26
 
 - **Attendees**: Stefan and Tim
