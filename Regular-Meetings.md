@@ -21,6 +21,47 @@ The recordings are discarded after the summarization has been finalized.
 The summaries are listed here in chronological order.
 
 
+### 2024-05-24
+
+- **Attendees**: Stefan and Tim
+
+* **NPM Updates:**
+  - After the recent NPM package updates, various new issues needed fixing and some older packages could be removed.
+
+* **Locale and Logfile Support:**
+  - Early in `main()`, AnklangSynthEngine now initializes the *libc* *locale* using the user's environment locale settings.
+  - Anklang now supports --log2file to write messages to a logfile in `~/.cache/anklang/` (in accordance with the XDG spec) instead of stderr.
+  - Logging is enabled automatically when AnklangSynthEngine is started with the ElectronJS GUI.
+  - Log messages are kept in English and are generated using the POSIX locale.
+  - Enhanced logging to capture more debug information by default.
+
+* **Parallel Tests and PCM/MIDI Device Overrides:**
+  - Support for parallel unit test execution went into trunk.
+  - Support for overriding the PCM and MIDI devices (`-P` and `-M`) went into trunk, unit tests are run without PCM/MIDI devices opened.
+
+* **CI Pipeline Updates:**
+  - Several `#include` and JS fixes were needed to fix CI runs after the recent updates.
+
+* **Vue to JavaScript Porting:**
+  - More Vue->JS porting work went on. The Noticeboard LitComponent in JavaScript has been completed, allowing to remove related old Vue code.
+
+* **Issue Tracker Prioritization:**
+  - Prioritizing of issues for the upcoming 0.3 release was discussed, focusing on bug fixes and enhancements that need to be addressed before the release.
+  - A new issue was created to address the improper rendering of choices in the device view, which is critical for the 0.3 release. [#59](https://github.com/tim-janik/anklang/issues/59)
+
+* **LiquidSFZ Integration:**
+  - They discussed the remaining work on LiquidSFZ, ensuring that instrument names are properly serialized before the release. [#44](https://github.com/tim-janik/anklang/issues/44)
+  - The file browser's lack of filtering by extension was noted as a minor issue that can be addressed if time permits.
+  - SFZ property rescanning functionality is in a stub state, with the actual implementation being more involved and potentially deferred to a later release.
+
+* **Audio Feedback for Drumkits:**
+  - An enhancement was proposed to provide audio previews and drumkit labels in the GUI to improve usability, which will be tracked as separate issue. [#60](https://github.com/tim-janik/anklang/issues/60)
+  - Another potential future enhancement is adding audio previews for samples in the piano roll (and maybe file browser), also tracked as separate issue. [#61](https://github.com/tim-janik/anklang/issues/61)
+
+* **SpectMorph Project Update:**
+  - Stefan decided to postpone further development on the Vocal Synthesizer until after completing the SpectMorph release.
+  - Stefan has submitted a talk about Spectral Morphing for the [FrOSCon](https://froscon.org/) conference in August, aiming to finalize [Formant Synthesis](https://www.soundonsound.com/techniques/formant-synthesis) and make a release before the conference.
+
 ### 2024-05-17
 
 - **Attendees**: Stefan and Tim
