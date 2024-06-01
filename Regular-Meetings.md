@@ -21,6 +21,32 @@ The recordings are discarded after the summarization has been finalized.
 The summaries are listed here in chronological order.
 
 
+### 2024-05-17
+
+- **Attendees**: Stefan and Tim
+
+- **Hot Swapping Improvements:** The process of hot swapping UI code when editing and reloading has been made faster, though there is still room for improvement.
+
+- **Bundling:** All assets that need bundling are now bundled via Rollup for the browser, it turned out to produce leaner bundles than Browserify.
+
+- **Parallel Test Execution:**
+  Tim has been working on parallelizing the test suite for Anklang Engine, which currently runs tests sequentially in about 2.9 seconds.
+  GNU Parallel is considered to speed up unit test execution. However, Ubuntu's `moreutils` installs a `parallel` binary that is incompatible and occasionally drops jobs. So in order to use GNU Parallel correctly, additional logic is needed to detect its presence.
+  Also, unit tests need to be executed on systems without GNU Parallel installed. For that using `xargs` is considered as a drop in.
+  When running in parallel, the current unit tests run time can see reduction of test execution time by approximately 50%.
+  Stefan suggested that they should ensure GNU Parallel is installed in all development environments and CI systems, as non-developer build times are less of a concern.
+
+- **Audio device issues:**
+  Executing many tests in quick succession or in parallel causes issues for the pipewire/pulseaudio combination on Ubuntu 22.04 (first, we get device-busy, then pulseaudio hangs).
+  So unit test execution needs adjustments to run tests without active PCM or MIDI drivers. For that, Anklang needs the `--norc`, `-P null` and `-M null` command line options.
+
+- **GUI Bugs:**
+  There are outstanding bugs related to CSS that affect the visibility of menus in the GUI, which need to be debugged further. [#59](https://github.com/tim-janik/anklang/issues/59)
+  The importance of documenting bugs in the bug tracker was emphasized to ensure that they are not overlooked during development.
+
+- **SpectMorph and Audio Device Issues:**
+  Stefan attempted to reproduce a bug related to the SpectMorph plugin without success, suggesting it might be related to specific project setups or configurations.
+
 ### 2024-05-10
 
 - **Attendees**: Stefan and Tim
