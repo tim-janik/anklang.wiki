@@ -20,6 +20,24 @@ Then, recent advancements in LLMs have allowed us to transcribe audio recordings
 The recordings are discarded after the summarization has been finalized.
 The summaries are listed here in chronological order.
 
+### 2024-04-18
+
+- **Attendees**: Stefan and Tim
+
+* **JavaScript Signal Proposal:**
+  - The IPC binding now uses the [JavaScript Signal Proposal](https://github.com/tc39/proposal-signals) polyfill, which allows for reactive programming by tracking changes in state and updating dependencies accordingly.
+  - A limitation exists where `Signal.Computed()` caches the result of callbacks, which is not ideal for functions with side effects or those that need to be called at specific times.
+  - A workaround involves adding additional state to invalidate the cache and ensure synchronous callback execution, but this also requires modifications to the Watcher implementation to prevent infinite loops.
+
+* **Anklang Codebase and Lit Elements:**
+  - The porting to use Lit elements continued, most of the Vue components have been ported except for the dialog and tree components, which are more complex due to their interaction with the remote C++ backend.
+
+* **SpecMorph and Phoneme Labeling:**
+  - Stefan is working on [SpecMorph](https://www.spectmorph.org/), dealing with the phonetic structure of the German language, which involves more nuanced sounds than the standard alphabet suggests.
+  - Sven provided a list of 44 distinct phonemes in German, which Stefan plans to use for generating synthetic words to cover all possible sound transitions.
+  - They discussed manual labeling of these phonemes in audio recordings as a feasible approach, with Sven capable of labeling at a rate of approximately one label per second.
+  - The idea of using AI to automatically label phonemes has been considered, but manual labeling is currently seen as more reliable and less time-consuming than delving into AI based labeling.
+
 ### 2024-04-12
 
 - **Attendees**: Stefan and Tim
