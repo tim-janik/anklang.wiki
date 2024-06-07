@@ -20,6 +20,29 @@ Then, recent advancements in LLMs have allowed us to transcribe audio recordings
 The recordings are discarded after the summarization has been finalized.
 The summaries are listed here in chronological order.
 
+### 2024-06-07
+
+- **Attendees**: Stefan and Tim
+
+* **SpectMorph**:
+  * Stefan refactored the code to use a log2f approximation in loops. Splitting the approximation into two halves and two loops allowed to improve vectorization.
+  * Gcc can vectorize one loop, clang can vectorize both loops. Clang is used for release builds on macOS, gcc is used everywhere else.
+  * The Log2 approximation of the logarithmic function comes from Anklang under MPL-2.0, permission to relicense under SpectMorph's LGPL is
+    filed as issue [#27](https://github.com/swesterfeld/spectmorph/issues/27).
+  * SpectMorph's audio signal representation for partial tones uses a quasi-sinusoidal component model where the volume of each tone is stored logarithmically (in dB).
+    The approximation helps convert these values between linear and logarithmic scales during audio processing.
+  * Related, SpectMorph uses an approximation for the exponential function (Exp2) to handle conversions from dB to linear values.
+    This is split into high-byte and low-byte calculations, using tables for each byte's value before multiplication.
+
+* **Panda Resampler**:
+  * Stefan is currently working on addressing issues with the [Panda Resampler](https://github.com/swesterfeld/pandaresampler), which triggers Address Sanitizer errors by reading beyond array bounds.
+    A fix is in progress but its stability needs to be ensured before integrating it into the codebase.
+  * Tim requests Git (release) tags to be added to the Panda Resampler repo for significant fixes or improvements.
+
+* **Anklang**:
+  * The Anklank Wiki page [Regular-Meetings](https://github.com/tim-janik/anklang/wiki/Regular-Meetings) is now up to speed with the recent meeting history.
+  * Extending the Anklang CI to include Address Sanitizer tests is a desirable goal.
+
 ### 2024-05-31
 
 - **Attendees**: Stefan and Tim
