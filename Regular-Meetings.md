@@ -20,6 +20,30 @@ Then, recent advancements in LLMs have allowed us to transcribe audio recordings
 The recordings are discarded after the summarization has been finalized.
 The summaries are listed here in chronological order.
 
+
+### 2024-06-14
+
+* **Attendees**: Stefan and Tim
+
+* **Anklang Progress**:
+  - The source files transferred between the C++ backend web server, and the frontend can now be gzipped, which is utilized for Source Maps.
+  - Modal error dialogs have been transformed into Notice Popup-Bubbles that scroll up on the right side of the screen.
+  - The Device-Panel Vue component has been replaced with a new LitComponent (for displaying devices in a track).
+  - Fixes for menus and properties are being worked on locally by Tim, with plans to push them soon.
+  - Some focus handling issues with modal dialogs have also been addressed.
+
+* **Panda Resampler**:
+  - Updates were made to Panda Resampler, including resolving Address Sanitizer issues by increasing buffer sizes from 3 to 6 in two code locations.
+  - A new version was released (0.2.1) that includes Make-Install functionality for system-wide header installation and optional tests building.
+  - Building a shared library will be added for convenience and Package-Config usage.
+  - It would be good to create quality tests and add those to the website demonstrating Panda Resampler's performance with oversampling.
+
+* **SpectMorph Progress**:
+  - SpectMorph was updated to use the latest Panda Resampler version, fixing Address Sanitizer triggers in other areas of the codebase.
+  - Global objects for logging and debugging were reorganized to ensure proper destruction order when plugins are unloaded.
+  - MIDI channel handling bugs have been fixed, Clap has been updated to 1.2.1, and shared pointers replaced manual object deletion at certain API points.
+  - LV2-related issues with external file references in sessions have also been resolved.
+
 ### 2024-06-07
 
 - **Attendees**: Stefan and Tim
