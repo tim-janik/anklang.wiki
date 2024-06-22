@@ -21,6 +21,39 @@ The recordings are discarded after the summarization has been finalized.
 The summaries are listed here in chronological order.
 
 
+### 2024-06-21
+
+* **Attendees**: Stefan and Tim
+
+* **Anklang Progress**:
+  * Tim fixed an issue where successful test executions were being logged excessively, cluttering the output.
+  * A new *Grep Dialog* can be activated with `Alt+F12`, allowing developers to input a regular expression to grep the project state for assertions during UI event replays.
+  * Support for PCRE2 has been added to the C++ utilities, allowing for more complex regular expressions in the Grep Dialog.
+  * Tim has implemented conditional gzip content encoding in Anklang's web server, ensuring compatibility with clients that request or handle compressed content.
+  * Source maps are now always compressed. This was done due to the widespread support for gzip among popular tools and browsers. However, this means that clients which don't request gzip encoding won't receive source maps.
+  * With some minor issues being pushed back, the milestone 0.3.0 task list has finally reached 100% completion.
+
+* **Anklang LiquidSFZ Loading Issue ([#44](https://github.com/tim-janik/anklang/issues/44))**:
+  * The issue has been resolved by debugging the entire toolchain and identifying a conditional block that caused input events to be missed during processing.
+  * A temporary fix was applied, but a proper implementation is still required for scenarios where instrument loading takes an extended period.
+  * Stefan plans to provide a more robust pull request (PR) addressing the issue properly.
+
+* **SpectMorph Threading**:
+  * Stefan is working on improved threading to get rid of `pthread_mutex_unlock()` which can cause arbitrary stalls.
+  * A solution may involve using atomic operations and use of a spinlock.
+  * Tim emphasizes the importance of using [_mm_pause](https://www.intel.com/content/www/us/en/docs/cpp-compiler/developer-guide-reference/2021-8/pause-intrinsic.html) to avoid bus congestion during spinlocks.
+
+* **SpectMorph, CI/CD and Assets**:
+  * Stefan has been working on improving the Continuous Integration (CI) process, aiming to automate asset building for different platforms.
+  * He plans to use GitHub's macOS runners for building Mac assets but will manually build some assets due to performance considerations.
+  * Stefan decides to postpone bumping the compiler dependency and adopting new C++ standards until after the upcoming release to ensure stability.
+
+* **Miscellaneous**:
+  * Tim has nearly completed porting the UI from Vue to Lit, with only two files remaining.
+  * Choosing between CMake and Meson (instead of Autotools) is discussed for some of Stefan's projects.
+  * A brief discussion ensues about the feasibility of local backups of GitHub issues, code and wiki repositories.
+  * A Github API and some tools exist that could assist with issues backups but a specific solution has not yet been identified.
+
 ### 2024-06-14
 
 * **Attendees**: Stefan and Tim
