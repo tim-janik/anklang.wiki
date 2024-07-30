@@ -20,6 +20,25 @@ Then, recent advancements in LLMs have allowed us to transcribe audio recordings
 The recordings are discarded after the summarization has been finalized.
 The summaries are listed here in chronological order.
 
+### 2024-06-28
+
+* **Attendees**: Stefan and Tim
+
+* **SpectMorph Progress:**
+  * **Release 1.0.0 Beta 1**: Stefan has made significant progress on preparing the release, including implementing post-install checks for audio tests, fixing issues with macOS UI events, and optimizing LV2 port groups.
+  * **Post-Install Checks**: Stefan has implemented post-install audio checks to ensure that audio rendering is working correctly by checking average volume on different platforms (Linux, macOS, Windows).
+  * **macOS UI Event Handling**: Stefan resolved an issue with macOS where mouse events were lost when interacting with the plugin UI in Bitwig. He implemented a property to ensure that mouse click events are captured even when the window does not have focus, aligning the behavior with other macOS applications and improving user experience.
+  * **Instrument Downloading**: Stefan has added an option to download instrument data during the build process.
+  * **LV2 Port Group Declaration**: Stefan updated SpectMorph's TTL (Turtle) files to declare stereo output port groups for LV2 plugins, ensuring better compatibility with hosts that require explicit port group declarations for multi-channel audio routing.
+  * **Stereo Output Declaration**: Stefan has declared the output of SpectMorph as a stereo port group in the TTL file.
+
+* **Anklang Progress:**
+  * **CI Improvements**: Tim attempted to improve the CI pipeline using ACT for GitHub CI rules, but encountered issues due to differences between Docker environments and GitHub CI VMs. He switched from Bindmounts to Docker Volumes to address file path discrepancies when mounting volumes in nested Docker containers. Despite this, challenges with user IDs and group IDs persist, complicating the process of building consistent release assets across different environments. We now use a custom Docker image from ghcr.io in the GitHub CI, reducing build times to under 2 minutes.
+  * **Docker Issues**: The Docker issues with bind mounts and Github user IDs are workaround by using the Github CI user IDs in Docker files and sudo groups. [Dockerfile.focal#L103-L105](https://github.com/tim-janik/anklang/blob/bc9240d816bbe7c0c7eb11dd3ba65a509fa47749/misc/Dockerfile.focal#L103-L105)
+  * **Act Issues**: Sizable artifact uploads and other things in Act do not work. [#2371](https://github.com/nektos/act/issues/2371) [#2378](https://github.com/nektos/act/issues/2378)
+  * **Liquid SFZ PR**: Stefan fixed an issues with Liquid SFZ in detecting changes to the instrument and notifying the loader thread.
+  * **Mechanism for Waking Up Loader Thread**: Tim suggests using a main-thread job queue to wake up the SFZ loader thread,
+  * **Notification System**: Stefan proposes implementing a notification system similar to the LV2 API's worker thread extension, which would allow plugins to notify the host when work is completed.
 
 ### 2024-06-21
 
