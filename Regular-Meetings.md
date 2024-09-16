@@ -20,6 +20,21 @@ Then, recent advancements in LLMs have allowed us to transcribe audio recordings
 The recordings are discarded after the summarization has been finalized.
 The summaries are listed here in chronological order.
 
+### 2024-07-05
+
+* **Attendees**: Stefan and Tim
+
+* **Anklang:**
+  * **Release**: The Anklang 0.3.0 release has been made, all changes are summarized in the [NEWS.md](https://github.com/tim-janik/anklang/blob/trunk/NEWS.md) file.
+  * **Licensing Update**: Changed public domain code in Anklang from CC0 to Unlicense to ensure compatibility with Fedora's legal requirements while maintaining Public Domain dedication.
+  * **CI/CD Improvements**: Removed dependency on the icon-gen NPM packet and the problematic Sharp image library by using ImageMagick for SVG to icon conversion.
+  * **Blog**: Release notes are very technical, Stefan suggests making a separate blog post to explain the changes in simpler terms.
+  * **Screencast**: Stefan made a screencast for the Anklang release: [Anklang 0.3.0](https://www.youtube.com/watch?v=jfhsWH5wFEk)
+  * **LV2 Code**: Stefan is working on LV2 code, but it's a large PR. Tim suggests splitting the PR into smaller ones.
+  + **Panda**: The Panda resampler update should be merged soon.
+
+Both developers will be off on a vacation break for the next couple of weeks.
+
 ### 2024-06-28
 
 * **Attendees**: Stefan and Tim
